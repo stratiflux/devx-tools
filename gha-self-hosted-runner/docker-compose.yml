@@ -1,0 +1,25 @@
+# Linux/amd64 (x86_64) self-hosted runner for StratiSell essential CI.
+# On Apple Silicon this runs under Docker's amd64 emulation.
+services:
+  runner:
+    build:
+      context: .
+      platforms:
+        - linux/amd64
+    image: stratisell-gha-runner:2.336.0-amd64
+    platform: linux/amd64
+    env_file:
+      - .env
+    environment:
+      RUNNER_URL: ${RUNNER_URL:-https://github.com/stratiflux}
+      RUNNER_NAME: ${RUNNER_NAME:-stratisell-local-amd64}
+      RUNNER_LABELS: ${RUNNER_LABELS:-stratisell}
+      RUNNER_EPHEMERAL: ${RUNNER_EPHEMERAL:-false}
+    volumes:
+      # Needed for backend-ci Postgres service containers + FE/BE gitleaks/osv docker steps.
+      - /var/run/docker.sock:/var/run/docker.sock
+      - runner-work:/home/runner/actions-runner/_work
+    restart: unless-stopped
+
+volumes:
+  runner-work:
