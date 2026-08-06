@@ -24,7 +24,7 @@ RUN apt-get update \
       libkrb5-3 \
       liblttng-ust1t64 \
       libssl3t64 \
-      libzlib1g \
+      zlib1g \
       sudo \
       unzip \
       zip \
